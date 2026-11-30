@@ -15,6 +15,9 @@ ZOMBULL.DefaultOptions = {
     doNotClosePinnedTabs: true,
     focusChromeOnCloseWindow: true,
 
+    macOS: false,
+    win95: false,
+
     enableDebugLogging: false,
     allowIncognitoAddToReadingList: false,
 

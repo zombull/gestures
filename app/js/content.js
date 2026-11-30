@@ -57,5 +57,11 @@ chrome.storage.sync.get('options', function(storage) {
         options = JSON.parse(JSON.stringify(ZOMBULL.DefaultOptions));
     }
 
-    (new ZOMBULL.Content()).init(options);
+    chrome.storage.session.get('os', function(result) {
+        if (result != undefined && result.hasOwnProperty('os')) {
+            options.macOS = result.os == 'mac';
+            options.win95 = result.os == 'win';
+        }
+        (new ZOMBULL.Content()).init(options);
+    });
 });

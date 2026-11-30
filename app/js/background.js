@@ -16,7 +16,7 @@ if (typeof importScripts === 'function') {
 
         ZOMBULL.Background.prototype.initialize = function () {
             chrome.runtime.getPlatformInfo(function(info) {
-                chrome.storage.session.set({ linux: info.os == 'linux' });
+                chrome.storage.session.set({ os: info.os });
             });
 
             ZOMBULL.getCurrentTab(function(tab) {

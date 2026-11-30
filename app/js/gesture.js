@@ -84,8 +84,13 @@ ZOMBULL.Gesture.prototype.addModifiers = function(key) {
 ZOMBULL.Gesture.prototype.process = function (event) {
     if (this.valid) {
         this._alt = event.altKey;
-        this._ctrl = event.ctrlKey;
-        this._meta = event.metaKey;
+        if (this._options.macOS) {
+            this._ctrl = event.metaKey;
+            this._meta = event.ctrlKey;
+        } else {
+            this._ctrl = event.ctrlKey;
+            this._meta = event.metaKey;
+        }
         this._shift = event.shiftKey;
 
         this._processGesture(this, event);

@@ -9,7 +9,6 @@ ZOMBULL.Handler = function () {
     this._rocker = new ZOMBULL.RockerGesture(this.processGesture.bind(this));
     this._eventManager = new ZOMBULL.EventManager(this);
 
-    this._linux = true;
     this._blockContextMenu = false;
 
     chrome.runtime.onMessage.addListener(ZOMBULL.invokeMethod.bind(this));
@@ -25,12 +24,6 @@ ZOMBULL.Handler.prototype.init = function (options) {
     this._gestures.init(options);
     this._mouse.init(options);
     this._rocker.init(options);
-
-    chrome.storage.session.get('linux', function(result) {
-        if (result != undefined && result.hasOwnProperty('linux')) {
-            this._linux = result.linux;
-        }
-    });
 };
 
 ZOMBULL.Handler.prototype.destroy = function () {
@@ -51,7 +44,7 @@ ZOMBULL.Handler.prototype.logMessage = function (message) {
 };
 
 ZOMBULL.Handler.prototype.onContextMenu = function (event) {
-    if (this._linux) {
+    if (!this._options.win95) {
         this._blockContextMenu = false;
         if (this._mouse.blockContextMenu) {
             this._blockContextMenu = true;
