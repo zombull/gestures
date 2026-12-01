@@ -57,7 +57,7 @@ chrome.storage.sync.get('options', function(storage) {
         options = JSON.parse(JSON.stringify(ZOMBULL.DefaultOptions));
     }
 
-    chrome.storage.session.get('os', function(result) {
+    chrome.storage.local.get('os', function(result) {
         if (result != undefined && result.hasOwnProperty('os')) {
             options.macOS = result.os == 'mac';
             options.win95 = result.os == 'win';
